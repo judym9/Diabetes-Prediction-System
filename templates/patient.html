@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/master.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- ==================== HEADER ==================== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <header class="header">
+      <div class="container1">
+        <div class="header-content1">
+          <div class="logo1">Medical Records System</div>
+          <div class="user-info1">
+            <div class="user-avatar1">P</div>
+            <span>Welcome {{ user_name }}!</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TOP NAV ==================== -->
+    <nav>
+      <div class="container21">
+        <ul class="nav-links1">
+          <li><a href="#" data-section="medical-record">Medical Record</a></li>
+          <li><a href="#" data-section="appointments">Appointments</a></li>
+          <li><a href="#" data-section="lab-results">Lab Results</a></li>
+          <li>
+            <a href="#" data-section="appointment-modal"
+              >Book New Appointment</a
+            >
+          </li>
+          <li><a href="#" data-section="lab-result-modal">Test</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div class="container2">
+      <div class="main-content1">
+        <!-- ============= SIDEBAR ============= -->
+        <div class="sidebar1">
+          <h3>Main Menu</h3>
+          <ul class="sidebar-menu1">
+            <li>
+              <a href="#" data-section="medical-record">Medical Record</a>
+            </li>
+            <li><a href="#" data-section="appointments">Appointments</a></li>
+            <li><a href="#" data-section="lab-results">Lab Results</a></li>
+            <li>
+              <a href="#" data-section="appointment-modal"
+                >Book New Appointment</a
+              >
+            </li>
+            <li><a href="#" data-section="lab-result-modal">Test</a></li>
+          </ul>
+        </div>
+
+        <!-- ================= ALERT ================= -->
+        {% if urgent_alert %}
+        <div
+          class="alert alert-danger"
+          style="padding: 15px; margin-bottom: 20px"
+        >
+          <strong>Alert:</strong> {{ urgent_alert }}
+        </div>
+        {% endif %}
+
+        <!-- ============= MEDICAL RECORD SECTION ============= -->
+        <section id="medical-record" class="content-section1 hidden1">
+          <h2 class="section-title1">Medical Record</h2>
+
+          <div class="card1">
+            <div class="card-header1">
+              <h3 class="card-title1">Medical History</h3>
+            </div>
+
+            <div class="card-body1">
+              {% if medical_records and medical_records|length > 0 %}
+              <table class="table1">
+                <thead>
+                  <tr>
+                    <th>Blood Pressure</th>
+                    <th>Sugar</th>
+                    <th>BMI</th>
+                    <th>Birth Year</th>
+                    <th>Risk Level</th>
+                    <th>Percent</th>
+                    <th>Date</th>
+                    <th>Recommendation</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for rec in medical_records %}
+                  <tr>
+                    <td>{{ rec.blood_pressure }}</td>
+                    <td>{{ rec.sugar_level }}</td>
+                    <td>{{ rec.bmi }}</td>
+                    <td>{{ rec.birth_year }}</td>
+                    <td>{{ rec.risk_level }}</td>
+                    <td>{{ rec.percent }}%</td>
+                    <td>{{ rec.created_at }}</td>
+                    <td>
+                      {{ rec.recommendation if rec.recommendation else '-' }}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% else %}
+              <p>No medical records found.</p>
+              {% endif %}
+            </div>
+          </div>
+        </section>
+
+        <!-- ============= APPOINTMENTS SECTION ============= -->
+        <section id="appointments" class="content-section1 hidden1">
+          <h2 class="section-title1">Appointments</h2>
+
+          <div class="card1">
+            <div class="card-header1">
+              <h3 class="card-title1">Upcoming Appointments</h3>
+            </div>
+
+            <div class="card-body1">
+              {% if appointments_upcoming %} {% for ap in appointments_upcoming
+              %}
+              <div class="appointment-card1">
+                <div class="appointment-info1">
+                  <p><strong>Date:</strong> {{ ap.appointment_date }}</p>
+                  <p><strong>Time:</strong> {{ ap.appointment_time }}</p>
+                  <p><strong>Doctor:</strong> {{ ap.doctor_name }}</p>
+                  <p><strong>Specialty:</strong> {{ ap.specialization }}</p>
+                  <p><strong>Status:</strong> {{ ap.status }}</p>
+                </div>
+
+                <div class="appointment-actions1">
+                  <form
+                    method="GET"
+                    action="/patient/edit_appointment/{{ ap.appointment_id }}"
+                    style="display: inline"
+                  >
+                    <button type="submit" class="btn1 btn-secondary1">
+                      Edit
+                    </button>
+                  </form>
+
+                  <form
+                    method="POST"
+                    action="/patient/delete_appointment/{{ ap.appointment_id }}"
+                    style="display: inline"
+                  >
+                    <button type="submit" class="btn1 btn-danger1">
+                      Delete
+                    </button>
+                  </form>
+                </div>
+              </div>
+              {% endfor %} {% else %}
+              <p>No upcoming appointments.</p>
+              {% endif %}
+            </div>
+          </div>
+        </section>
+
+        <!-- ============= LAB RESULTS SECTION ============= -->
+        <section id="lab-results" class="content-section1 hidden1">
+          <h2 class="section-title1">Lab Results</h2>
+
+          <button class="btn1" id="add-lab-result1">Add Lab Results</button>
+
+          <div class="card1">
+            <div class="card-header1">
+              <h3 class="card-title1">Latest Results</h3>
+            </div>
+            <div class="card-body1">
+              {% if lab_result %}
+              <p>Your risk result: <strong>{{ lab_result }}</strong></p>
+              {% else %}
+              <p>No results yet.</p>
+              {% endif %}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============= APPOINTMENT MODAL ============= -->
+    <div class="modal1" id="appointment-modal">
+      <div class="modal-content1">
+        <div class="modal-header1">
+          <h3 class="modal-title1">Book New Appointment</h3>
+          <button class="close-modal1">&times;</button>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %} {% for category, msg in messages %}
+        <div
+          class="alert alert-{{ category }}"
+          style="padding: 12px; margin: 15px 0"
+        >
+          {{ msg }}
+        </div>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form
+          id="appointment-form1"
+          action="/patient/book_appointment"
+          method="POST"
+        >
+          <div class="form-group1">
+            <label for="doctor">Select Doctor</label>
+            <select class="form-control1" id="doctor" name="doctor_id" required>
+              <option value="">Select Doctor</option>
+              {% for doc in doctors %}
+              <option value="{{ doc.doctor_id }}">
+                {{ doc.name }} ({{ doc.specialization }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group1">
+            <label for="appointment-date">Appointment Date</label>
+            <input
+              type="date"
+              class="form-control1"
+              id="appointment-date"
+              name="appointment_date"
+              required
+            />
+          </div>
+
+          <div class="form-group1">
+            <label for="appointment-time">Appointment Time</label>
+            <select
+              class="form-control1"
+              id="appointment-time"
+              name="appointment_time"
+              required
+            >
+              <option value="">-- Select Time --</option>
+              <option value="08:00">08:00 AM</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">01:00 PM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="15:00">03:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group1">
+            <button type="submit" class="btn1">Confirm Booking</button>
+            <button type="button" class="btn1 btn-secondary1 close-modal1">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============= LAB RESULT MODAL ============= -->
+    <div class="modal1" id="lab-result-modal">
+      <div class="modal-content1">
+        <div class="modal-header1">
+          <h3 class="modal-title1">Enter Patient Info</h3>
+          <button class="close-modal1">&times;</button>
+        </div>
+
+        <form id="lab-result-form1" method="POST" action="/patient/test">
+          <div class="form-group1">
+            <label for="patient-sugar">Blood Sugar (mg/dL)</label>
+            <input type="number" name="sugar" class="form-control1" required />
+          </div>
+
+          <div class="form-group1">
+            <label for="patient-bp">Blood Pressure</label>
+            <input type="text" name="bp" class="form-control1" required />
+          </div>
+
+          <div class="form-group1">
+            <label for="patient-bmi">BMI</label>
+            <input
+              type="number"
+              step="any"
+              name="bmi"
+              class="form-control1"
+              required
+            />
+          </div>
+
+          <div class="form-group1">
+            <label for="patient-age">Age</label>
+            <input type="number" name="age" class="form-control1" required />
+          </div>
+
+          <div class="form-group1">
+            <button type="submit" class="btn1">Test</button>
+            <button type="button" class="btn1 btn-secondary1 close-modal1">
+              Cancel
+            </button>
+          </div>
+
+          {% if result %}
+          <h3>Result: {{ result }}</h3>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

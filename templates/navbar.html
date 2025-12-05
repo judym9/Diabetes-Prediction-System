@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/master.css') }}"
+    />
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

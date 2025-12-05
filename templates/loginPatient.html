@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/master.css') }}"
+    />
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div>
+          <div class="logo">
+            <h1>Chronic Disease Early Detection System</h1>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Accurate Diagnosis</h3>
+                <p>AI-powered early detection system</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Secure Data</h3>
+                <p>Complete protection of your health data</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Continuous Monitoring</h3>
+                <p>Ongoing tracking of your health status</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="user-type">
+            <h3>Login as:</h3>
+            <div class="user-buttons">
+              <button class="user-btn active" id="patient-btn">Patient</button>
+              <button class="user-btn" id="doctor-btn">Doctor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <!-- Patient Login Form -->
+        <div class="login-container active" id="patient-login">
+          <div class="login-header">
+            <h2>Patient Login</h2>
+            <p>Enter your details to access your medical records</p>
+          </div>
+          <!-- رسالة الخطأ -->
+          {% if patient_error %}
+          <div class="error-box">{{ patient_error }}</div>
+          {% endif %}
+          <form id="patient-form" method="POST" action="/login/patient">
+            <div class="form-group">
+              <label for="patient-id">Email</label>
+              <div class="input-with-icon">
+                <input
+                  type="email"
+                  id="patient-id"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your Email"
+                  required
+                />
+                <div class="input-icon"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="patient-password">Password</label>
+              <div class="input-with-icon">
+                <input
+                  type="password"
+                  id="patient-password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                />
+                <div class="input-icon"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn pulse1">
+              <span class="btn-text">Login</span>
+            </button>
+
+            <div class="login-footer">
+              <a href="#">Forgot Password?</a>
+              <a href="#" class="newAccount">Create New Account</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

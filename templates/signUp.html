@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/master.css') }}"
+    />
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="toggle-forms"></div>
+
+    <!-- Patient Signup Form -->
+    <div class="signup-form" id="patient-signup">
+      <div class="success-message" id="patient-success">
+        <i class="fas fa-check-circle"></i> Account created successfully!
+      </div>
+      <div class="error-message" id="patient-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="patient-error-text"></span>
+      </div>
+
+      <div
+        id="signup-status"
+        data-success="{{ success | default('False') }}"
+        data-error="{{ error | default('') }}"
+      ></div>
+
+      <div class="login-header">
+        <h2>Patient Sign Up</h2>
+        <p>Create your account to get started</p>
+      </div>
+
+      <form id="patient-signup-form" method="POST" action="/signup">
+        <div class="form-group">
+          <label for="patient-signup-name">Full Name</label>
+          <div class="input-with-icon">
+            <input
+              type="text"
+              id="patient-signup-name"
+              name="name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patient-signup-email">Email Address</label>
+          <div class="input-with-icon">
+            <input
+              type="email"
+              id="patient-signup-email"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patient-signup-password">Password</label>
+          <div class="input-with-icon">
+            <input
+              type="password"
+              id="patient-signup-password"
+              name="password"
+              class="form-control"
+              placeholder="Create a password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patient-signup-confirm">Confirm Password</label>
+          <div class="input-with-icon">
+            <input
+              type="password"
+              id="patient-signup-confirm"
+              name="confirm"
+              class="form-control"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="patient-dob">Date of Birth</label>
+          <div class="input-with-icon">
+            <input
+              type="date"
+              id="patient-dob"
+              name="dob"
+              class="form-control"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn pulse2">
+          <span class="btn-text">Create Account</span>
+        </button>
+
+        <div class="toggle-forms">
+          <p>
+            Already have an account?
+            <button type="button" class="toggle-btn" id="show-patient-login">
+              Login
+            </button>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

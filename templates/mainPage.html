@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/master.css') }}">
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+          
+        </ul>
+      </nav>
+    </header>
+
+    <!-- الصفحة الرئيسة-->
+    <div class="about">
+    <section id="home" class="hero">
+    <img src="../static/images/hosImg.png" alt="صورة المشفى" class="hero-image"> </section>
+
+    <!-- قسم التعريف عن الاطباء -->
+    <section id="doctors" class="doctors">
+      <h2>Our Doctors</h2>
+      <div class="doctor-grid">
+        <div class="doctor-card">
+          <img src="../static/images/ahmadImg.png" alt="طبيب">
+          <h3>D.Ahmad morad</h3>
+          <p>Diabetes specialist</p>
+          <p class="infoDoctor">التخصص: طب السكري والغدد الصماء
+                                سنوات الخبرة: 12 سنة
+                                المؤهل الأكاديمي: بكالوريوس الطب والجراحة – جامعة دمشق، ماجستير في الغدد الصماء – جامعة القاهرة
+                                عدد الحالات التي عالجها: أكثر من 3000 حالة سكري مختلفة
+                                مجالات الخبرة: إدارة مستويات السكر في الدم، الوقاية من مضاعفات السكري، تقديم استشارات غذائية وعلاجية شخصية
+                                مميزات إضافية: استخدام أحدث التقنيات لمراقبة السكري، متابعة مستمرة للمرضى، تقديم خطط علاجية مخصصة لكل مريض</p>
+        </div>
+
+        <div class="doctor-card">
+          <img src="../static/images/laylaImg.png" alt="طبيب">
+          <h3>D.Layla Mansour</h3>
+          <p>Hematologist</p>
+          <p class="infoDoctor">التخصص: ارتفاع ضغط الدم  
+                                سنوات الخبرة: 10 سنوات
+                                المؤهل الأكاديمي:
+                                بكالوريوس الطب والجراحة – جامعة الأردن
+                                زمالة في ارتفاع ضغط الدم – كلية كينغز لندن
+                                عدد الحالات التي عالجتها: أكثر من 2500 حالة ارتفاع ضغط
+                                مجالات الخبرة: إدارة ضغط الدم، الوقاية من مضاعفات القلب والأوعية الدموية، استشارات غذائية ونمط حياة، خطط علاجية شخصية
+                                مميزات إضافية: استخدام أحدث تقنيات مراقبة الضغط، متابعة مستمرة للمرضى، اهتمام بالعلاج الشخصي المخصص لكل مريض</p>
+        </div>
+
+        <div class="doctor-card">
+          <img src="../static/images/samerImg.png" alt="طبيب">
+          <h3>D.Samer Sawaff<h3>
+          <p> Renal failure specialist</p>
+      <p class="infoDoctor">التخصص: أمراض القلب
+                            سنوات الخبرة: 15 سنة
+                            المؤهل الأكاديمي:
+                            بكالوريوس الطب والجراحة – جامعة القاهرة
+                            زمالة في أمراض القلب – مستشفى جونز هوبكنز
+                            عدد الحالات التي عالجها: أكثر من 3500 حالة </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section id="contact" class="contact">
+      <h2>Contact us</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <p>📞 123456789</p>
+          <p>📧 info@alshifa.com</p>
+          <p>📍 دمشق - سوريا</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer>
+      <p>© 2025 مشفى الشفاء. جميع الحقوق محفوظة.</p>
+    </footer>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

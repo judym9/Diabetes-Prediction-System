@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/master.css') }}">
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!--صفحة الطبيب-->
+    <div class="container1">
+      <header class="header1">
+        <div class="header-top">
+          <div class="hospital-info">
+            <div class="hospital-logo">
+            </div>
+            
+          <div class="user-info">
+          <div class="user-details">
+                <div class="user-name"> {{ doctor.name }}</div>
+                <div class="user-role">{{ doctor.specialization }}</div>
+          </div>
+         </div>
+
+        <div class="header-bottom">
+          <div class="date-time" id="currentDateTime"></div>
+          <button class="logout-btn">
+            Logout
+          </button>
+        </div>
+        </div>
+      </header>
+
+
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <div class="tab active" id="appointment_btn" data-tab="appointments">
+          <span>Appointments</span>
+        </div>
+        <div class="tab" id="patient_btn" data-tab="patients">
+          <span>Patients</span>
+        </div>
+        </div>
+<div class="apps">
+    <button class="btn btn-primary" id="showAppointments">
+        Show Appointments
+    </button>
+
+    <div class="appointments-list" id="appointmentsList">
+        {% if appointments %}
+            {% for ap in appointments %}
+            <div class="appointment-item">
+                <div class="appointment-info">
+                    <p><strong>Patient:</strong> {{ ap.patient_name }}</p>
+                    <p><strong>Date:</strong> {{ ap.appointment_date }}</p>
+                    <p><strong>Time:</strong> {{ ap.appointment_time }}</p>
+                    <p><strong>Status:</strong> {{ ap.status }}</p>
+                </div>
+                <div class="appointment-actions">
+                    <form method="POST" action="/doctor/cancel_appointment/{{ ap.appointment_id }}">
+                        <button type="submit" class="btn btn-danger cancel-btn">Cancel</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No confirmed appointments yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Patients Section -->
+<div class="tab-content" id="patients">
+    <h2 class="section-title">
+        Patients Management
+    </h2>
+
+    {% if patients %}
+    <table class="patients-table" style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px; text-align: left;">Patient Name</th>
+                <th style="padding: 10px; text-align: left;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">
+                    <a href="{{ url_for('doctor_view_patient_record', patient_id=patient.patient_id) }}">
+                        {{ patient.name }}
+                    </a>
+                </td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">
+                    <div class="action-buttons">
+                        <form method="POST" action="/doctor/remove_patient/{{ patient.patient_id }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No patients assigned yet.</p>
+    {% endif %}
+</div>
+
+<!-- Medical Record Section -->
+{% if selected_patient %}
+<div class="tab-content" id="medical-record">
+    <h2 class="section-title">
+        Medical Record of {{ selected_patient.name }}
+    </h2>
+
+    {% if patient_records %}
+    <table class="records-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px; text-align: left;">Blood Pressure</th>
+                <th style="padding: 10px; text-align: left;">Sugar Level</th>
+                <th style="padding: 10px; text-align: left;">BMI</th>
+                <th style="padding: 10px; text-align: left;">Birth Year</th>
+                <th style="padding: 10px; text-align: left;">Risk Level</th>
+                <th style="padding: 10px; text-align: left;">Percent</th>
+                <th style="padding: 10px; text-align: left;">Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in patient_records %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.blood_pressure }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.sugar_level }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.bmi }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.birth_year }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.risk_level }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.percent }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid #ddd;">{{ r.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No medical records found for this patient.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+  </body>
+</html>

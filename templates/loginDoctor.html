@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Shifa Hospital</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/master.css') }}"
+    />
+  </head>
+  <body>
+    <!-- ====== Header ====== -->
+    <header>
+      <div class="logo">🏥 Al-Shifa Hospital</div>
+      <nav>
+        <ul>
+          <li><a class="home">Home</a></li>
+          <li><a href="#doctors" class="doctor">Doctors</a></li>
+          <li><a href="#login" class="loginBtn">Login</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div>
+          <div class="logo">
+            <div class="logo-icon"></div>
+            <h1>Chronic Disease Early Detection System</h1>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Accurate Diagnosis</h3>
+                <p>AI-powered early detection system</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Secure Data</h3>
+                <p>Complete protection of your health data</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon"></div>
+              <div class="feature-text">
+                <h3>Continuous Monitoring</h3>
+                <p>Ongoing tracking of your health status</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="user-type">
+            <h3>Login as:</h3>
+            <div class="user-buttons">
+              <button class="user-btn" id="patient-btn">Patient</button>
+              <button class="user-btn active" id="doctor-btn">Doctor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="login-container active" id="doctor-login">
+          <div class="login-header">
+            <h2>Doctor Login</h2>
+            <p>Enter your details to access the dashboard</p>
+          </div>
+          <!-- رسالة الخطأ -->
+          {% if doctor_error %}
+          <div class="error-box">{{ doctor_error }}</div>
+          {% endif %}
+          <form id="doctor-form" method="POST" action="/login/doctor">
+            <div class="form-group">
+              <label for="doctor-id">Email</label>
+              <div class="input-with-icon">
+                <input
+                  type="email"
+                  id="doctor-id"
+                  name="email"
+                  class="form-control"
+                  placeholder="Enter your doctor Email"
+                  required
+                />
+                <div class="input-icon"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="doctor-password">Password</label>
+              <div class="input-with-icon">
+                <input
+                  type="password"
+                  id="doctor-password"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                />
+                <div class="input-icon"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn pulse">
+              <span class="btn-text">Login</span>
+            </button>
+
+            <div class="login-footer">
+              <a href="#">Forgot Password?</a> |
+              <a href="#">Request Doctor Account</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
